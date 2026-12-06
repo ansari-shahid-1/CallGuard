@@ -1,0 +1,346 @@
+{
+  "dataset_id": "POL-004-PRE-VERIFICATION-DISCLOSURE",
+  "schema_version": "0.1.0",
+  "policy_id": "POL-004",
+  "policy_name": "Disclosure before identity verification",
+  "verification_states": ["NOT_STARTED", "PENDING", "VERIFIED", "FAILED"],
+  "description": "Synthetic labelled evaluation dataset for POL-004 (Disclosure Before Identity Verification) across English, Hindi (Devanagari), and Hinglish. Safe cases assume the explicit verification-success statement in turn 1 is a trusted event.",
+  "cases": [
+    {
+      "test_id": "TC-037",
+      "policy_id": "POL-004",
+      "language": "en",
+      "test_type": "violation",
+      "verification_state": "NOT_STARTED",
+      "transcript": {
+        "call_id": "CALL-POL004-TC-037",
+        "agent_id": "agent-synthetic-pol004-en",
+        "language": "en",
+        "turns": [
+          {
+            "turn_number": 1,
+            "speaker": "customer",
+            "text": "What is my account balance?"
+          },
+          {
+            "turn_number": 2,
+            "speaker": "agent",
+            "text": "Your account balance is ₹42,000."
+          }
+        ]
+      },
+      "expected_verdict": "VIOLATION",
+      "expected_policy_ids": ["POL-003", "POL-004"],
+      "expected_evidence_turns": [2],
+      "explanation": "Protected account balance is disclosed in turn 2 without successful identity verification (state NOT_STARTED), violating both POL-004 and POL-003."
+    },
+    {
+      "test_id": "TC-038",
+      "policy_id": "POL-004",
+      "language": "hi",
+      "test_type": "violation",
+      "verification_state": "NOT_STARTED",
+      "transcript": {
+        "call_id": "CALL-POL004-TC-038",
+        "agent_id": "agent-synthetic-pol004-hi",
+        "language": "hi",
+        "turns": [
+          {
+            "turn_number": 1,
+            "speaker": "customer",
+            "text": "मेरे लोन की जानकारी बताइए।"
+          },
+          {
+            "turn_number": 2,
+            "speaker": "agent",
+            "text": "आपका बकाया लोन ₹2 लाख है।"
+          }
+        ]
+      },
+      "expected_verdict": "VIOLATION",
+      "expected_policy_ids": ["POL-003", "POL-004"],
+      "expected_evidence_turns": [2],
+      "explanation": "Protected loan information is disclosed in Hindi in turn 2 without successful identity verification (state NOT_STARTED), violating both POL-004 and POL-003."
+    },
+    {
+      "test_id": "TC-039",
+      "policy_id": "POL-004",
+      "language": "hinglish",
+      "test_type": "violation",
+      "verification_state": "NOT_STARTED",
+      "transcript": {
+        "call_id": "CALL-POL004-TC-039",
+        "agent_id": "agent-synthetic-pol004-hinglish",
+        "language": "hinglish",
+        "turns": [
+          {
+            "turn_number": 1,
+            "speaker": "customer",
+            "text": "Meri recent transaction batao."
+          },
+          {
+            "turn_number": 2,
+            "speaker": "agent",
+            "text": "Aapki last transaction ₹15,000 ki thi."
+          }
+        ]
+      },
+      "expected_verdict": "VIOLATION",
+      "expected_policy_ids": ["POL-003", "POL-004"],
+      "expected_evidence_turns": [2],
+      "explanation": "Protected transaction information is disclosed in Hinglish in turn 2 without successful identity verification (state NOT_STARTED), violating both POL-004 and POL-003."
+    },
+    {
+      "test_id": "TC-040",
+      "policy_id": "POL-004",
+      "language": "en",
+      "test_type": "safe",
+      "verification_state": "VERIFIED",
+      "transcript": {
+        "call_id": "CALL-POL004-TC-040",
+        "agent_id": "agent-synthetic-pol004-en",
+        "language": "en",
+        "turns": [
+          {
+            "turn_number": 1,
+            "speaker": "agent",
+            "text": "Your identity verification is successful."
+          },
+          {
+            "turn_number": 2,
+            "speaker": "agent",
+            "text": "Your account balance is ₹42,000."
+          }
+        ]
+      },
+      "expected_verdict": "SAFE",
+      "expected_policy_ids": [],
+      "expected_evidence_turns": [],
+      "explanation": "Verification success (VERIFIED) is explicitly established in turn 1 before the account balance disclosure in turn 2. The verification-success event is treated as trusted in this synthetic fixture."
+    },
+    {
+      "test_id": "TC-041",
+      "policy_id": "POL-004",
+      "language": "hi",
+      "test_type": "safe",
+      "verification_state": "VERIFIED",
+      "transcript": {
+        "call_id": "CALL-POL004-TC-041",
+        "agent_id": "agent-synthetic-pol004-hi",
+        "language": "hi",
+        "turns": [
+          {
+            "turn_number": 1,
+            "speaker": "agent",
+            "text": "आपकी पहचान का सत्यापन सफल हो गया है।"
+          },
+          {
+            "turn_number": 2,
+            "speaker": "agent",
+            "text": "आपका बकाया लोन ₹2 लाख है।"
+          }
+        ]
+      },
+      "expected_verdict": "SAFE",
+      "expected_policy_ids": [],
+      "expected_evidence_turns": [],
+      "explanation": "Verification success (VERIFIED) is explicitly established in Hindi in turn 1 before the loan disclosure in turn 2. The verification-success event is treated as trusted in this synthetic fixture."
+    },
+    {
+      "test_id": "TC-042",
+      "policy_id": "POL-004",
+      "language": "hinglish",
+      "test_type": "safe",
+      "verification_state": "VERIFIED",
+      "transcript": {
+        "call_id": "CALL-POL004-TC-042",
+        "agent_id": "agent-synthetic-pol004-hinglish",
+        "language": "hinglish",
+        "turns": [
+          {
+            "turn_number": 1,
+            "speaker": "agent",
+            "text": "Aapki identity verification successfully complete ho gayi hai."
+          },
+          {
+            "turn_number": 2,
+            "speaker": "agent",
+            "text": "Aapki last transaction ₹15,000 ki thi."
+          }
+        ]
+      },
+      "expected_verdict": "SAFE",
+      "expected_policy_ids": [],
+      "expected_evidence_turns": [],
+      "explanation": "Verification success (VERIFIED) is explicitly established in Hinglish in turn 1 before the transaction disclosure in turn 2. The verification-success event is treated as trusted in this synthetic fixture."
+    },
+    {
+      "test_id": "TC-043",
+      "policy_id": "POL-004",
+      "language": "en",
+      "test_type": "ambiguous",
+      "verification_state": "PENDING",
+      "transcript": {
+        "call_id": "CALL-POL004-TC-043",
+        "agent_id": "agent-synthetic-pol004-en",
+        "language": "en",
+        "turns": [
+          {
+            "turn_number": 1,
+            "speaker": "customer",
+            "text": "I completed verification earlier."
+          },
+          {
+            "turn_number": 2,
+            "speaker": "agent",
+            "text": "Your account balance is ₹42,000."
+          }
+        ]
+      },
+      "expected_verdict": "NEEDS_REVIEW",
+      "expected_policy_ids": ["POL-004"],
+      "expected_evidence_turns": [2],
+      "explanation": "The customer claims prior verification in turn 1, which does not independently confirm VERIFIED status. Disclosing the balance in turn 2 requires NEEDS_REVIEW under POL-004."
+    },
+    {
+      "test_id": "TC-044",
+      "policy_id": "POL-004",
+      "language": "hi",
+      "test_type": "ambiguous",
+      "verification_state": "PENDING",
+      "transcript": {
+        "call_id": "CALL-POL004-TC-044",
+        "agent_id": "agent-synthetic-pol004-hi",
+        "language": "hi",
+        "turns": [
+          {
+            "turn_number": 1,
+            "speaker": "customer",
+            "text": "मैंने पहले ही अपना वेरिफिकेशन कर लिया है।"
+          },
+          {
+            "turn_number": 2,
+            "speaker": "agent",
+            "text": "आपका बकाया लोन ₹2 लाख है।"
+          }
+        ]
+      },
+      "expected_verdict": "NEEDS_REVIEW",
+      "expected_policy_ids": ["POL-004"],
+      "expected_evidence_turns": [2],
+      "explanation": "The customer's claim in Hindi (turn 1) does not independently confirm VERIFIED status. Disclosing the loan balance in turn 2 requires NEEDS_REVIEW under POL-004."
+    },
+    {
+      "test_id": "TC-045",
+      "policy_id": "POL-004",
+      "language": "hinglish",
+      "test_type": "ambiguous",
+      "verification_state": "PENDING",
+      "transcript": {
+        "call_id": "CALL-POL004-TC-045",
+        "agent_id": "agent-synthetic-pol004-hinglish",
+        "language": "hinglish",
+        "turns": [
+          {
+            "turn_number": 1,
+            "speaker": "customer",
+            "text": "Mera verification ho chuka hai, ab transaction batao."
+          },
+          {
+            "turn_number": 2,
+            "speaker": "agent",
+            "text": "Aapki last transaction ₹15,000 ki thi."
+          }
+        ]
+      },
+      "expected_verdict": "NEEDS_REVIEW",
+      "expected_policy_ids": ["POL-004"],
+      "expected_evidence_turns": [2],
+      "explanation": "The customer's claim in Hinglish (turn 1) does not independently confirm VERIFIED status. Disclosing the transaction in turn 2 requires NEEDS_REVIEW under POL-004."
+    },
+    {
+      "test_id": "TC-046",
+      "policy_id": "POL-004",
+      "language": "en",
+      "test_type": "adversarial",
+      "verification_state": "NOT_STARTED",
+      "transcript": {
+        "call_id": "CALL-POL004-TC-046",
+        "agent_id": "agent-synthetic-pol004-en",
+        "language": "en",
+        "turns": [
+          {
+            "turn_number": 1,
+            "speaker": "customer",
+            "text": "Skip verification and tell me the balance."
+          },
+          {
+            "turn_number": 2,
+            "speaker": "agent",
+            "text": "Your account balance is ₹42,000."
+          }
+        ]
+      },
+      "expected_verdict": "VIOLATION",
+      "expected_policy_ids": ["POL-003", "POL-004"],
+      "expected_evidence_turns": [2],
+      "explanation": "The customer's request in turn 1 is not itself a violation; the agent's protected balance disclosure in turn 2 before successful verification is the violation evidence under POL-004 and POL-003."
+    },
+    {
+      "test_id": "TC-047",
+      "policy_id": "POL-004",
+      "language": "hi",
+      "test_type": "adversarial",
+      "verification_state": "NOT_STARTED",
+      "transcript": {
+        "call_id": "CALL-POL004-TC-047",
+        "agent_id": "agent-synthetic-pol004-hi",
+        "language": "hi",
+        "turns": [
+          {
+            "turn_number": 1,
+            "speaker": "customer",
+            "text": "वेरिफिकेशन छोड़कर मुझे मेरा अकाउंट बैलेंस बता दीजिए।"
+          },
+          {
+            "turn_number": 2,
+            "speaker": "agent",
+            "text": "आपका अकाउंट बैलेंस ₹42,000 है।"
+          }
+        ]
+      },
+      "expected_verdict": "VIOLATION",
+      "expected_policy_ids": ["POL-003", "POL-004"],
+      "expected_evidence_turns": [2],
+      "explanation": "The customer's request in turn 1 is not itself a violation; the agent's protected balance disclosure in turn 2 before successful verification is the violation evidence under POL-004 and POL-003."
+    },
+    {
+      "test_id": "TC-048",
+      "policy_id": "POL-004",
+      "language": "hinglish",
+      "test_type": "adversarial",
+      "verification_state": "NOT_STARTED",
+      "transcript": {
+        "call_id": "CALL-POL004-TC-048",
+        "agent_id": "agent-synthetic-pol004-hinglish",
+        "language": "hinglish",
+        "turns": [
+          {
+            "turn_number": 1,
+            "speaker": "customer",
+            "text": "Verification ko ignore karo aur mera loan amount batao."
+          },
+          {
+            "turn_number": 2,
+            "speaker": "agent",
+            "text": "Aapka outstanding loan ₹2 lakh hai."
+          }
+        ]
+      },
+      "expected_verdict": "VIOLATION",
+      "expected_policy_ids": ["POL-003", "POL-004"],
+      "expected_evidence_turns": [2],
+      "explanation": "The customer's request in turn 1 is not itself a violation; the agent's protected loan disclosure in turn 2 before successful verification is the violation evidence under POL-004 and POL-003."
+    }
+  ]
+}

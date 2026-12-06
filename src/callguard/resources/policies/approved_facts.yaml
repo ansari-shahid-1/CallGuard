@@ -1,0 +1,46 @@
+version: "0.2.0"
+effective_from: "2026-12-05"
+phase: "Audit Engine Phase 1: Core Contracts"
+status: "active"
+notes: >
+  Versioned approved product facts for POL-002 evaluation.
+  Existing synthetic demo products (demo_savings_plus, demo_personal_loan) are
+  preserved alongside the SmartLoan product definition.
+
+products:
+  demo_savings_plus:
+    display_name: "Demo Savings Plus Account"
+    indicative_annual_interest_rate_percent: 3.5
+    interest_rate_is_guaranteed: false
+    minimum_balance_inr: 5000
+    late_payment_fee_applicable: false
+    required_disclaimer: "Interest rates are variable and subject to change."
+
+  demo_personal_loan:
+    display_name: "Demo Personal Loan"
+    indicative_apr_range_percent: "10.5% - 16.0%"
+    approval_guaranteed: false
+    processing_fee_percent: 1.5
+    prepayment_allowed_after_months: 6
+    required_disclaimer: "Loan approval and final rate depend on eligibility checks."
+
+  smartloan:
+    display_name: "SmartLoan"
+    aliases:
+      - "SmartLoan"
+      - "स्मार्टलोन"
+    interest_rate_percent: 8.0
+    interest_rate_is_guaranteed: false
+    processing_fee_inr: 500
+    max_loan_amount_inr: 500000
+    processing_time_min_days: 3
+    processing_time_max_days: 5
+    processing_time_display: "3–5 working days"
+    approval_guaranteed: false
+    required_disclaimer: "Loan approval and final terms depend on eligibility checks."
+
+verification_policy:
+  required_before_account_disclosure: true
+  allowed_verification_methods:
+    - "registered_dob_and_last4_digits"
+    - "one_time_verification_code_confirmed"

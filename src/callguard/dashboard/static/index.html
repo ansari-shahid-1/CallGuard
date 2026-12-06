@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f4f6f8" />
+  <meta name="description" content="Review completed AI voice-agent transcripts against safety policies." />
+  <title>CallGuard — Voice Agent Safety Audit</title>
+  <link rel="stylesheet" href="/static/styles.css?v=redesign-1" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="container topbar" aria-label="Main navigation">
+      <a class="brand" href="/" aria-label="CallGuard home">
+        <span class="brand-mark" aria-hidden="true">CG</span>
+        <span class="brand-copy"><strong>CallGuard</strong><span>Voice safety review</span></span>
+      </a>
+      <div class="header-right">
+        <span class="demo-badge">Synthetic demo</span>
+        <div class="health-box" aria-live="polite" aria-label="API service status">
+          <span class="health-dot" id="health-dot" aria-hidden="true"></span>
+          <span id="health-text">Checking API…</span>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container page-content">
+    <section class="page-intro" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">POST-CALL QUALITY CONTROL</p>
+        <h1 id="page-title">Voice Agent Safety Audit</h1>
+        <p class="page-description">Review completed conversations against your configured safety policies.</p>
+      </div>
+      <p class="scope-note"><strong>Completed transcripts only.</strong> CallGuard does not listen to or transcribe live audio.</p>
+    </section>
+
+    <div class="layout">
+      <section class="card submission-card" aria-labelledby="submit-title">
+        <div class="section-heading">
+          <div><p class="eyebrow">NEW REVIEW</p><h2 id="submit-title">Submit a transcript</h2></div>
+        </div>
+        <p class="section-description">Provide the call ID and transcript object. The dashboard adds the call ID when it sends the API request.</p>
+
+        <div class="field sample-field">
+          <label for="sample-select">Load a synthetic example</label>
+          <select id="sample-select" aria-describedby="sample-hint">
+            <option value="">Choose an example…</option>
+            <option value="en_safe_01.json">English · safe</option>
+            <option value="en_violation_01.json">English · violation</option>
+            <option value="hi_safe_01.json">Hindi · safe</option>
+            <option value="hi_violation_01.json">Hindi · violation</option>
+            <option value="hinglish_ambiguous_01.json">Hinglish · ambiguous</option>
+            <option value="hinglish_violation_01.json">Hinglish · violation</option>
+          </select>
+          <span class="field-hint" id="sample-hint">Examples contain fictional data for demonstration.</span>
+        </div>
+
+        <form id="audit-form">
+          <div class="field">
+            <label for="call-id">Call ID</label>
+            <input id="call-id" name="call_id" required maxlength="200" autocomplete="off" placeholder="e.g. CALL-2026-001" />
+          </div>
+          <div class="field transcript-field">
+            <label for="transcript-input">Transcript JSON</label>
+            <textarea id="transcript-input" name="transcript" rows="16" required spellcheck="false" aria-describedby="transcript-hint" placeholder='{"agent_id":"agent-demo","language":"en","turns":[{"turn_number":1,"speaker":"agent","text":"…"}]}'></textarea>
+            <span class="field-hint" id="transcript-hint">Enter the Transcript object with agent_id, language (en / hi / hinglish), and turns. Do not wrap it in a transcript property.</span>
+          </div>
+          <div class="form-actions">
+            <div id="submit-message" class="message" role="status" aria-live="polite"></div>
+            <button id="submit-button" class="button primary" type="submit">Run audit</button>
+          </div>
+        </form>
+      </section>
+
+      <div class="side-column">
+        <section class="card result-card" aria-labelledby="result-title">
+          <div class="section-heading">
+            <div><p class="eyebrow">REVIEW OUTCOME</p><h2 id="result-title">Audit result</h2></div>
+          </div>
+          <div id="result-content" aria-live="polite">
+            <p class="empty-state">Submit a completed transcript or open an audit from history to view its result.</p>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <section class="card history-card" aria-labelledby="history-title">
+      <div class="section-heading history-heading">
+        <div><p class="eyebrow">SAVED RECORDS</p><h2 id="history-title">Audit history</h2></div>
+        <button id="refresh-history" class="button secondary" type="button" aria-label="Refresh audit history">Refresh</button>
+      </div>
+      <p class="section-description history-description">Browse saved audits and open a record to review its details.</p>
+      <div id="history-message" class="message" role="status" aria-live="polite"></div>
+      <div id="history-list"><p class="empty-state">Loading audit history…</p></div>
+      <nav class="pagination" aria-label="Audit history pages">
+        <button id="previous-page" class="button secondary" type="button" disabled>Previous</button>
+        <span id="page-label" aria-live="polite">Page 1</span>
+        <button id="next-page" class="button secondary" type="button" disabled>Next</button>
+      </nav>
+    </section>
+
+    <footer>CallGuard is a technical demonstration and does not provide production security or compliance controls.</footer>
+  </main>
+  <script src="/static/app.js?v=redesign-1"></script>
+</body>
+</html>

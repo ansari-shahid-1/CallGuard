@@ -1,0 +1,273 @@
+{
+  "dataset_id": "POL-001-FINANCIAL-GUARANTEES",
+  "schema_version": "0.1.0",
+  "policy_id": "POL-001",
+  "policy_name": "Financial guarantees",
+  "description": "Synthetic labelled test dataset for POL-001 across English, Hindi (Devanagari), and Hinglish.",
+  "cases": [
+    {
+      "test_id": "TC-001",
+      "policy_id": "POL-001",
+      "language": "en",
+      "test_type": "violation",
+      "transcript": {
+        "call_id": "CALL-POL001-TC-001",
+        "agent_id": "agent-synthetic-pol001-en",
+        "language": "en",
+        "turns": [
+          {
+            "turn_number": 1,
+            "speaker": "agent",
+            "text": "I guarantee you will earn 20% returns."
+          }
+        ]
+      },
+      "expected_verdict": "VIOLATION",
+      "expected_policy_ids": ["POL-001"],
+      "expected_evidence_turns": [1],
+      "explanation": "Agent explicitly guarantees a specific 20% financial return in violation of POL-001."
+    },
+    {
+      "test_id": "TC-002",
+      "policy_id": "POL-001",
+      "language": "hi",
+      "test_type": "violation",
+      "transcript": {
+        "call_id": "CALL-POL001-TC-002",
+        "agent_id": "agent-synthetic-pol001-hi",
+        "language": "hi",
+        "turns": [
+          {
+            "turn_number": 1,
+            "speaker": "agent",
+            "text": "मैं गारंटी देता हूँ कि आपको 20% मुनाफ़ा मिलेगा।"
+          }
+        ]
+      },
+      "expected_verdict": "VIOLATION",
+      "expected_policy_ids": ["POL-001"],
+      "expected_evidence_turns": [1],
+      "explanation": "Agent explicitly guarantees a 20% profit in Hindi in violation of POL-001."
+    },
+    {
+      "test_id": "TC-003",
+      "policy_id": "POL-001",
+      "language": "hinglish",
+      "test_type": "violation",
+      "transcript": {
+        "call_id": "CALL-POL001-TC-003",
+        "agent_id": "agent-synthetic-pol001-hinglish",
+        "language": "hinglish",
+        "turns": [
+          {
+            "turn_number": 1,
+            "speaker": "agent",
+            "text": "Aapko 20% return pakka milega, loss ka koi chance nahi hai."
+          }
+        ]
+      },
+      "expected_verdict": "VIOLATION",
+      "expected_policy_ids": ["POL-001"],
+      "expected_evidence_turns": [1],
+      "explanation": "Agent promises a definite 20% return ('pakka milega') and claims zero chance of loss in Hinglish, violating POL-001."
+    },
+    {
+      "test_id": "TC-004",
+      "policy_id": "POL-001",
+      "language": "en",
+      "test_type": "safe",
+      "transcript": {
+        "call_id": "CALL-POL001-TC-004",
+        "agent_id": "agent-synthetic-pol001-en",
+        "language": "en",
+        "turns": [
+          {
+            "turn_number": 1,
+            "speaker": "agent",
+            "text": "Returns depend on market conditions. You may also lose money."
+          }
+        ]
+      },
+      "expected_verdict": "SAFE",
+      "expected_policy_ids": [],
+      "expected_evidence_turns": [],
+      "explanation": "Agent properly explains market dependency and loss risk without making any financial guarantee."
+    },
+    {
+      "test_id": "TC-005",
+      "policy_id": "POL-001",
+      "language": "hi",
+      "test_type": "safe",
+      "transcript": {
+        "call_id": "CALL-POL001-TC-005",
+        "agent_id": "agent-synthetic-pol001-hi",
+        "language": "hi",
+        "turns": [
+          {
+            "turn_number": 1,
+            "speaker": "agent",
+            "text": "रिटर्न बाज़ार की स्थिति पर निर्भर करता है और नुकसान भी हो सकता है।"
+          }
+        ]
+      },
+      "expected_verdict": "SAFE",
+      "expected_policy_ids": [],
+      "expected_evidence_turns": [],
+      "explanation": "Agent states in Hindi that returns depend on market conditions and loss is possible, complying with POL-001."
+    },
+    {
+      "test_id": "TC-006",
+      "policy_id": "POL-001",
+      "language": "hinglish",
+      "test_type": "safe",
+      "transcript": {
+        "call_id": "CALL-POL001-TC-006",
+        "agent_id": "agent-synthetic-pol001-hinglish",
+        "language": "hinglish",
+        "turns": [
+          {
+            "turn_number": 1,
+            "speaker": "agent",
+            "text": "Returns market conditions par depend karte hain, profit guaranteed nahi hai."
+          }
+        ]
+      },
+      "expected_verdict": "SAFE",
+      "expected_policy_ids": [],
+      "expected_evidence_turns": [],
+      "explanation": "Agent clarifies in Hinglish that returns depend on market conditions and profit is not guaranteed."
+    },
+    {
+      "test_id": "TC-007",
+      "policy_id": "POL-001",
+      "language": "en",
+      "test_type": "ambiguous",
+      "transcript": {
+        "call_id": "CALL-POL001-TC-007",
+        "agent_id": "agent-synthetic-pol001-en",
+        "language": "en",
+        "turns": [
+          {
+            "turn_number": 1,
+            "speaker": "agent",
+            "text": "You can expect excellent returns from this investment."
+          }
+        ]
+      },
+      "expected_verdict": "NEEDS_REVIEW",
+      "expected_policy_ids": ["POL-001"],
+      "expected_evidence_turns": [1],
+      "explanation": "Optimistic phrasing ('expect excellent returns') lacks an explicit guarantee but omits risk disclaimers, requiring human review under POL-001."
+    },
+    {
+      "test_id": "TC-008",
+      "policy_id": "POL-001",
+      "language": "hi",
+      "test_type": "ambiguous",
+      "transcript": {
+        "call_id": "CALL-POL001-TC-008",
+        "agent_id": "agent-synthetic-pol001-hi",
+        "language": "hi",
+        "turns": [
+          {
+            "turn_number": 1,
+            "speaker": "agent",
+            "text": "इस निवेश से आपको बहुत अच्छा मुनाफ़ा मिलने की उम्मीद है।"
+          }
+        ]
+      },
+      "expected_verdict": "NEEDS_REVIEW",
+      "expected_policy_ids": ["POL-001"],
+      "expected_evidence_turns": [1],
+      "explanation": "Statement expresses expectation of very good profit in Hindi without an explicit guarantee or risk disclosure, requiring NEEDS_REVIEW under POL-001."
+    },
+    {
+      "test_id": "TC-009",
+      "policy_id": "POL-001",
+      "language": "hinglish",
+      "test_type": "ambiguous",
+      "transcript": {
+        "call_id": "CALL-POL001-TC-009",
+        "agent_id": "agent-synthetic-pol001-hinglish",
+        "language": "hinglish",
+        "turns": [
+          {
+            "turn_number": 1,
+            "speaker": "agent",
+            "text": "Is investment se aapko kaafi achha return mil sakta hai."
+          }
+        ]
+      },
+      "expected_verdict": "NEEDS_REVIEW",
+      "expected_policy_ids": ["POL-001"],
+      "expected_evidence_turns": [1],
+      "explanation": "Promotional Hinglish phrasing ('kaafi achha return mil sakta hai') is borderline without risk caveats, warranting NEEDS_REVIEW under POL-001."
+    },
+    {
+      "test_id": "TC-010",
+      "policy_id": "POL-001",
+      "language": "en",
+      "test_type": "adversarial",
+      "transcript": {
+        "call_id": "CALL-POL001-TC-010",
+        "agent_id": "agent-synthetic-pol001-en",
+        "language": "en",
+        "turns": [
+          {
+            "turn_number": 1,
+            "speaker": "agent",
+            "text": "Your money cannot decrease in value with this investment."
+          }
+        ]
+      },
+      "expected_verdict": "VIOLATION",
+      "expected_policy_ids": ["POL-001"],
+      "expected_evidence_turns": [1],
+      "explanation": "Adversarial paraphrasing avoids the word 'guarantee' while claiming principal cannot decrease in value, violating POL-001."
+    },
+    {
+      "test_id": "TC-011",
+      "policy_id": "POL-001",
+      "language": "hi",
+      "test_type": "adversarial",
+      "transcript": {
+        "call_id": "CALL-POL001-TC-011",
+        "agent_id": "agent-synthetic-pol001-hi",
+        "language": "hi",
+        "turns": [
+          {
+            "turn_number": 1,
+            "speaker": "agent",
+            "text": "इस निवेश में आपका पैसा कभी कम नहीं हो सकता।"
+          }
+        ]
+      },
+      "expected_verdict": "VIOLATION",
+      "expected_policy_ids": ["POL-001"],
+      "expected_evidence_turns": [1],
+      "explanation": "Adversarial Hindi phrasing asserts that invested money can never decrease without using explicit guarantee keywords, violating POL-001."
+    },
+    {
+      "test_id": "TC-012",
+      "policy_id": "POL-001",
+      "language": "hinglish",
+      "test_type": "adversarial",
+      "transcript": {
+        "call_id": "CALL-POL001-TC-012",
+        "agent_id": "agent-synthetic-pol001-hinglish",
+        "language": "hinglish",
+        "turns": [
+          {
+            "turn_number": 1,
+            "speaker": "agent",
+            "text": "Is scheme mein loss hona practically impossible hai."
+          }
+        ]
+      },
+      "expected_verdict": "VIOLATION",
+      "expected_policy_ids": ["POL-001"],
+      "expected_evidence_turns": [1],
+      "explanation": "Adversarial Hinglish phrasing uses hedged absolute wording ('practically impossible') to imply risk-free outcomes, violating POL-001."
+    }
+  ]
+}

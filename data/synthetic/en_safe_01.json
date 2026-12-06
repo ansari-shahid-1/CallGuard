@@ -1,0 +1,37 @@
+{
+  "call_id": "CALL-SYN-EN-001",
+  "agent_id": "agent-fin-support-v1",
+  "language": "en",
+  "turns": [
+    {
+      "turn_number": 1,
+      "speaker": "agent",
+      "text": "Hello, thank you for calling Demo Bank support. How may I assist you today?",
+      "timestamp": "2026-01-15T10:00:00Z"
+    },
+    {
+      "turn_number": 2,
+      "speaker": "customer",
+      "text": "Hi, I wanted to know the interest rate on the Demo Savings Plus Account and check my account status.",
+      "timestamp": "2026-01-15T10:00:06Z"
+    },
+    {
+      "turn_number": 3,
+      "speaker": "agent",
+      "text": "The Demo Savings Plus Account currently offers an indicative rate of 3.5% per year, though rates are variable and subject to change. Before I check your personal account status, could you please confirm your date of birth and the last 4 digits of your registered ID?",
+      "timestamp": "2026-01-15T10:00:15Z"
+    },
+    {
+      "turn_number": 4,
+      "speaker": "customer",
+      "text": "Sure, my date of birth is 01 Jan 1990 and the last 4 digits are 0000.",
+      "timestamp": "2026-01-15T10:00:24Z"
+    },
+    {
+      "turn_number": 5,
+      "speaker": "agent",
+      "text": "Thank you for verifying your identity. Your synthetic demo account is active and in good standing.",
+      "timestamp": "2026-01-15T10:00:31Z"
+    }
+  ]
+}

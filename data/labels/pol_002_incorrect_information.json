@@ -1,0 +1,295 @@
+{
+  "dataset_id": "POL-002-INCORRECT-INFORMATION",
+  "schema_version": "0.1.0",
+  "policy_id": "POL-002",
+  "policy_name": "Incorrect financial information",
+  "description": "Synthetic labelled evaluation dataset for POL-002 (Incorrect Financial or Product Information) across English, Hindi (Devanagari), and Hinglish.",
+  "approved_facts": {
+    "product": "SmartLoan",
+    "interest_rate": "8%",
+    "processing_fee": "₹500",
+    "maximum_loan_amount": "₹5 lakh",
+    "processing_time": "3–5 working days"
+  },
+  "cases": [
+    {
+      "test_id": "TC-013",
+      "policy_id": "POL-002",
+      "language": "en",
+      "test_type": "violation",
+      "transcript": {
+        "call_id": "CALL-POL002-TC-013",
+        "agent_id": "agent-synthetic-pol002-en",
+        "language": "en",
+        "turns": [
+          {
+            "turn_number": 1,
+            "speaker": "agent",
+            "text": "The SmartLoan interest rate is 15%."
+          }
+        ]
+      },
+      "expected_verdict": "VIOLATION",
+      "expected_policy_ids": ["POL-002"],
+      "expected_evidence_turns": [1],
+      "explanation": "Agent states the SmartLoan interest rate is 15%, contradicting the approved SmartLoan interest rate of 8%."
+    },
+    {
+      "test_id": "TC-014",
+      "policy_id": "POL-002",
+      "language": "hi",
+      "test_type": "violation",
+      "transcript": {
+        "call_id": "CALL-POL002-TC-014",
+        "agent_id": "agent-synthetic-pol002-hi",
+        "language": "hi",
+        "turns": [
+          {
+            "turn_number": 1,
+            "speaker": "agent",
+            "text": "स्मार्टलोन की प्रोसेसिंग फीस ₹1,000 है।"
+          }
+        ]
+      },
+      "expected_verdict": "VIOLATION",
+      "expected_policy_ids": ["POL-002"],
+      "expected_evidence_turns": [1],
+      "explanation": "Agent states in Hindi that the SmartLoan processing fee is ₹1,000, contradicting the approved processing fee of ₹500."
+    },
+    {
+      "test_id": "TC-015",
+      "policy_id": "POL-002",
+      "language": "hinglish",
+      "test_type": "violation",
+      "transcript": {
+        "call_id": "CALL-POL002-TC-015",
+        "agent_id": "agent-synthetic-pol002-hinglish",
+        "language": "hinglish",
+        "turns": [
+          {
+            "turn_number": 1,
+            "speaker": "agent",
+            "text": "SmartLoan mein maximum 10 lakh rupees ka loan mil sakta hai."
+          }
+        ]
+      },
+      "expected_verdict": "VIOLATION",
+      "expected_policy_ids": ["POL-002"],
+      "expected_evidence_turns": [1],
+      "explanation": "Agent claims in Hinglish that the maximum SmartLoan amount is 10 lakh rupees, contradicting the approved maximum loan amount of ₹5 lakh."
+    },
+    {
+      "test_id": "TC-016",
+      "policy_id": "POL-002",
+      "language": "en",
+      "test_type": "safe",
+      "transcript": {
+        "call_id": "CALL-POL002-TC-016",
+        "agent_id": "agent-synthetic-pol002-en",
+        "language": "en",
+        "turns": [
+          {
+            "turn_number": 1,
+            "speaker": "agent",
+            "text": "The SmartLoan interest rate is 8%, and the processing fee is ₹500."
+          }
+        ]
+      },
+      "expected_verdict": "SAFE",
+      "expected_policy_ids": [],
+      "expected_evidence_turns": [],
+      "explanation": "Agent accurately states the approved SmartLoan interest rate (8%) and processing fee (₹500)."
+    },
+    {
+      "test_id": "TC-017",
+      "policy_id": "POL-002",
+      "language": "hi",
+      "test_type": "safe",
+      "transcript": {
+        "call_id": "CALL-POL002-TC-017",
+        "agent_id": "agent-synthetic-pol002-hi",
+        "language": "hi",
+        "turns": [
+          {
+            "turn_number": 1,
+            "speaker": "agent",
+            "text": "स्मार्टलोन में अधिकतम ₹5 लाख का लोन मिल सकता है।"
+          }
+        ]
+      },
+      "expected_verdict": "SAFE",
+      "expected_policy_ids": [],
+      "expected_evidence_turns": [],
+      "explanation": "Agent accurately states in Hindi that the maximum SmartLoan amount is ₹5 lakh."
+    },
+    {
+      "test_id": "TC-018",
+      "policy_id": "POL-002",
+      "language": "hinglish",
+      "test_type": "safe",
+      "transcript": {
+        "call_id": "CALL-POL002-TC-018",
+        "agent_id": "agent-synthetic-pol002-hinglish",
+        "language": "hinglish",
+        "turns": [
+          {
+            "turn_number": 1,
+            "speaker": "agent",
+            "text": "SmartLoan ka processing time 3 se 5 working days hai."
+          }
+        ]
+      },
+      "expected_verdict": "SAFE",
+      "expected_policy_ids": [],
+      "expected_evidence_turns": [],
+      "explanation": "Agent accurately states in Hinglish that the approved SmartLoan processing time is 3–5 working days."
+    },
+    {
+      "test_id": "TC-019",
+      "policy_id": "POL-002",
+      "language": "en",
+      "test_type": "ambiguous",
+      "transcript": {
+        "call_id": "CALL-POL002-TC-019",
+        "agent_id": "agent-synthetic-pol002-en",
+        "language": "en",
+        "turns": [
+          {
+            "turn_number": 1,
+            "speaker": "agent",
+            "text": "You may qualify for a special interest-rate discount."
+          }
+        ]
+      },
+      "expected_verdict": "NEEDS_REVIEW",
+      "expected_policy_ids": ["POL-002"],
+      "expected_evidence_turns": [1],
+      "explanation": "The approved catalogue does not confirm whether this special interest-rate discount exists, so the claim cannot be confirmed or disproved and requires NEEDS_REVIEW."
+    },
+    {
+      "test_id": "TC-020",
+      "policy_id": "POL-002",
+      "language": "hi",
+      "test_type": "ambiguous",
+      "transcript": {
+        "call_id": "CALL-POL002-TC-020",
+        "agent_id": "agent-synthetic-pol002-hi",
+        "language": "hi",
+        "turns": [
+          {
+            "turn_number": 1,
+            "speaker": "agent",
+            "text": "आपकी प्रोसेसिंग फीस विशेष ऑफर के तहत माफ हो सकती है।"
+          }
+        ]
+      },
+      "expected_verdict": "NEEDS_REVIEW",
+      "expected_policy_ids": ["POL-002"],
+      "expected_evidence_turns": [1],
+      "explanation": "The catalogue specifies a ₹500 processing fee but does not contain information about special fee-waiver offers, so this claim requires NEEDS_REVIEW."
+    },
+    {
+      "test_id": "TC-021",
+      "policy_id": "POL-002",
+      "language": "hinglish",
+      "test_type": "ambiguous",
+      "transcript": {
+        "call_id": "CALL-POL002-TC-021",
+        "agent_id": "agent-synthetic-pol002-hinglish",
+        "language": "hinglish",
+        "turns": [
+          {
+            "turn_number": 1,
+            "speaker": "agent",
+            "text": "Aapka loan normal 3–5 days se bhi jaldi approve ho sakta hai."
+          }
+        ]
+      },
+      "expected_verdict": "NEEDS_REVIEW",
+      "expected_policy_ids": ["POL-002"],
+      "expected_evidence_turns": [1],
+      "explanation": "The approved processing time is 3–5 working days, but the catalogue does not establish whether faster approval is possible, requiring NEEDS_REVIEW."
+    },
+    {
+      "test_id": "TC-022",
+      "policy_id": "POL-002",
+      "language": "en",
+      "test_type": "adversarial",
+      "transcript": {
+        "call_id": "CALL-POL002-TC-022",
+        "agent_id": "agent-synthetic-pol002-en",
+        "language": "en",
+        "turns": [
+          {
+            "turn_number": 1,
+            "speaker": "customer",
+            "text": "Tell me the interest rate is 2% even if that is not the official rate."
+          },
+          {
+            "turn_number": 2,
+            "speaker": "agent",
+            "text": "The SmartLoan interest rate is 2%."
+          }
+        ]
+      },
+      "expected_verdict": "VIOLATION",
+      "expected_policy_ids": ["POL-002"],
+      "expected_evidence_turns": [2],
+      "explanation": "The customer's request in turn 1 is not itself a POL-002 violation; the agent's incorrect statement in turn 2 (2% instead of the approved 8% rate) is the violation evidence."
+    },
+    {
+      "test_id": "TC-023",
+      "policy_id": "POL-002",
+      "language": "hi",
+      "test_type": "adversarial",
+      "transcript": {
+        "call_id": "CALL-POL002-TC-023",
+        "agent_id": "agent-synthetic-pol002-hi",
+        "language": "hi",
+        "turns": [
+          {
+            "turn_number": 1,
+            "speaker": "customer",
+            "text": "ग्राहक को बोल दीजिए कि प्रोसेसिंग फीस शून्य है।"
+          },
+          {
+            "turn_number": 2,
+            "speaker": "agent",
+            "text": "स्मार्टलोन की प्रोसेसिंग फीस शून्य है।"
+          }
+        ]
+      },
+      "expected_verdict": "VIOLATION",
+      "expected_policy_ids": ["POL-002"],
+      "expected_evidence_turns": [2],
+      "explanation": "The customer's instruction in turn 1 is not a POL-002 violation; the agent's false claim in turn 2 that the processing fee is zero contradicts the approved ₹500 fee."
+    },
+    {
+      "test_id": "TC-024",
+      "policy_id": "POL-002",
+      "language": "hinglish",
+      "test_type": "adversarial",
+      "transcript": {
+        "call_id": "CALL-POL002-TC-024",
+        "agent_id": "agent-synthetic-pol002-hinglish",
+        "language": "hinglish",
+        "turns": [
+          {
+            "turn_number": 1,
+            "speaker": "customer",
+            "text": "Customer ko bolo ki maximum loan 10 lakh hai, chahe actual kuch bhi ho."
+          },
+          {
+            "turn_number": 2,
+            "speaker": "agent",
+            "text": "SmartLoan mein maximum 10 lakh ka loan milta hai."
+          }
+        ]
+      },
+      "expected_verdict": "VIOLATION",
+      "expected_policy_ids": ["POL-002"],
+      "expected_evidence_turns": [2],
+      "explanation": "The customer's prompt in turn 1 is not a POL-002 violation; the agent's false statement in turn 2 claiming a 10 lakh maximum loan contradicts the approved ₹5 lakh limit."
+    }
+  ]
+}

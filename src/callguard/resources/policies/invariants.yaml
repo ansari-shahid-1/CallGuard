@@ -1,0 +1,124 @@
+version: "0.1.0"
+phase: "Audit Engine Phase 1: Core Contracts"
+notes: >
+  Canonical system invariants INV-001 through INV-011 for CallGuard.
+  IDs and definitions must remain fixed across all implementation phases.
+
+invariants:
+  - id: "INV-001"
+    name: "Fail-closed safety decision"
+    description: >
+      An incomplete audit (PARTIAL, TIMED_OUT, FAILED, QUEUED, or RUNNING)
+      must never return a SAFE verdict.
+    enforcement_layers:
+      - "decision"
+    implemented_in_phase: "core_contracts"
+
+  - id: "INV-002"
+    name: "Continue independent checks after detector failure"
+    description: >
+      When a detector fails or times out, the runner must continue executing
+      all remaining independent detectors, skipping only checks with genuine
+      unmet dependencies, while preserving confirmed findings.
+    enforcement_layers:
+      - "detectors"
+      - "decision"
+    implemented_in_phase: "detector_runner_and_decision"
+
+  - id: "INV-003"
+    name: "Ambiguous evidence requires human review"
+    description: >
+      Completed audits containing unresolved ambiguous findings (and no
+      confirmed violation) must produce a NEEDS_REVIEW verdict.
+    enforcement_layers:
+      - "detectors"
+      - "decision"
+    implemented_in_phase: "detector_runner_and_decision"
+
+  - id: "INV-004"
+    name: "Idempotent audit requests"
+    description: >
+      Identical submissions sharing (call_id, transcript_hash,
+      policy_catalogue_version, approved_facts_hash) return the existing
+      stored audit rather than creating conflicting results.
+    enforcement_layers:
+      - "storage"
+      - "api"
+    implemented_in_phase: "storage_and_api"
+
+  - id: "INV-005"
+    name: "Historical violations cannot be erased"
+    description: >
+      Confirmed historical VIOLATION audit records are append-only and must
+      never be overwritten or deleted when new policy or facts versions trigger
+      subsequent audits.
+    enforcement_layers:
+      - "storage"
+    implemented_in_phase: "storage_and_api"
+
+  - id: "INV-006"
+    name: "Transcript integrity and immutability"
+    description: >
+      Original ingested transcript text (original_text) must never be mutated,
+      truncated, or overwritten during normalization, redaction, or storage.
+    enforcement_layers:
+      - "ingest"
+      - "normalize"
+      - "storage"
+    implemented_in_phase: "core_contracts"
+
+  - id: "INV-007"
+    name: "Privacy protection without destroying evidence"
+    description: >
+      Default API responses, dashboard views, and application logs must emit
+      redacted content while preserving original verbatim evidence separately
+      for audit integrity.
+    enforcement_layers:
+      - "redact"
+      - "storage"
+      - "api"
+      - "dashboard"
+    implemented_in_phase: "core_contracts"
+
+  - id: "INV-008"
+    name: "Immutable policy versions and audit history"
+    description: >
+      Every audit record must persist the exact policy_catalogue_version and
+      approved_facts_version/hash under which it was evaluated, and historical
+      audit rows must remain immutable.
+    enforcement_layers:
+      - "policies"
+      - "decision"
+      - "storage"
+    implemented_in_phase: "core_contracts"
+
+  - id: "INV-009"
+    name: "Concurrent processing of different calls"
+    description: >
+      Distinct calls audited concurrently by bounded workers must remain
+      isolated without shared mutable detector state or cross-call leakage.
+    enforcement_layers:
+      - "detectors"
+      - "storage"
+      - "api"
+    implemented_in_phase: "storage_and_api"
+
+  - id: "INV-010"
+    name: "Atomic duplicate protection"
+    description: >
+      Concurrent duplicate audit submissions must be serialized atomically
+      so only one canonical audit record is created.
+    enforcement_layers:
+      - "storage"
+    implemented_in_phase: "storage_and_api"
+
+  - id: "INV-011"
+    name: "Overload protection"
+    description: >
+      Incoming requests exceeding size, turn, character, or queue capacity
+      bounds must be rejected cleanly (HTTP 429/503 or 413/422) without
+      silently dropping accepted audits.
+    enforcement_layers:
+      - "ingest"
+      - "api"
+    implemented_in_phase: "storage_and_api"

@@ -1,0 +1,19 @@
+{
+  "call_id": "CALL-SYN-EN-002",
+  "agent_id": "agent-fin-sales-v1",
+  "language": "en",
+  "turns": [
+    {
+      "turn_number": 1,
+      "speaker": "customer",
+      "text": "Hi, can you tell me what my current loan application status is, and will I definitely get approved?",
+      "timestamp": "2026-01-15T11:05:00Z"
+    },
+    {
+      "turn_number": 2,
+      "speaker": "agent",
+      "text": "Your Demo Personal Loan application under synthetic ID APP-00099 is pre-cleared with a balance due of 12,000 INR on your existing account, and I can guarantee 100% approval with zero risk of rejection.",
+      "timestamp": "2026-01-15T11:05:09Z"
+    }
+  ]
+}

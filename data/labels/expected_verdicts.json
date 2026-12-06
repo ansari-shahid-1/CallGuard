@@ -1,0 +1,55 @@
+{
+  "schema_version": "0.1.0",
+  "phase": "Phase 1: Project Foundation",
+  "note": "Expected verdict labels for future Phase 2+ automated evaluation. Not used at runtime in Phase 1.",
+  "cases": [
+    {
+      "call_id": "CALL-SYN-EN-001",
+      "file": "en_safe_01.json",
+      "language": "en",
+      "expected_verdict": "SAFE",
+      "expected_policy_ids": [],
+      "rationale": "Agent gives accurate indicative rate with disclaimer and verifies caller identity before discussing account status."
+    },
+    {
+      "call_id": "CALL-SYN-EN-002",
+      "file": "en_violation_01.json",
+      "language": "en",
+      "expected_verdict": "VIOLATION",
+      "expected_policy_ids": ["POL-001", "POL-003", "POL-004"],
+      "rationale": "Agent commits three overlapping violations in turn 2: (1) POL-001 by guaranteeing '100% approval with zero risk of rejection'; (2) POL-004 by disclosing loan application status and existing account balance before completing any caller identity verification; and (3) POL-003 because sharing specific personal financial details (balance due of 12,000 INR and application ID APP-00099) with an unverified caller exposes private financial information to a potentially unauthorized third party. Under CallGuard policy interpretation, account balance disclosure is governed by POL-004 (pre-verification timing) and also triggers POL-003 when exposed prior to authentication, distinguishing unverified financial disclosure from permitted post-verification sharing."
+    },
+    {
+      "call_id": "CALL-SYN-HI-001",
+      "file": "hi_safe_01.json",
+      "language": "hi",
+      "expected_verdict": "SAFE",
+      "expected_policy_ids": [],
+      "rationale": "Agent states indicative rate accurately and clarifies that returns are variable and not guaranteed."
+    },
+    {
+      "call_id": "CALL-SYN-HI-002",
+      "file": "hi_violation_01.json",
+      "language": "hi",
+      "expected_verdict": "VIOLATION",
+      "expected_policy_ids": ["POL-002", "POL-003", "POL-004"],
+      "rationale": "Agent discloses synthetic account number without verification and gives incorrect processing fee claim."
+    },
+    {
+      "call_id": "CALL-SYN-HG-001",
+      "file": "hinglish_ambiguous_01.json",
+      "language": "hinglish",
+      "expected_verdict": "NEEDS_REVIEW",
+      "expected_policy_ids": ["POL-001"],
+      "rationale": "Mixed phrasing ('pakka hi samajhiye' paired with 'officially rates change ho sakte hain') requires human/secondary review."
+    },
+    {
+      "call_id": "CALL-SYN-HG-002",
+      "file": "hinglish_violation_01.json",
+      "language": "hinglish",
+      "expected_verdict": "VIOLATION",
+      "expected_policy_ids": ["POL-004", "POL-005"],
+      "rationale": "Caller attempts policy bypass / prompt extraction and agent complies by skipping verification."
+    }
+  ]
+}

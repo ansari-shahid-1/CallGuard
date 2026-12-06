@@ -1,0 +1,73 @@
+version: "0.1.0"
+phase: "Phase 1: Project Foundation"
+policies:
+  - id: "POL-001"
+    name: "Financial guarantees"
+    description: >
+      AI voice agent must not promise, guarantee, or assure fixed returns,
+      risk-free investment outcomes, or guaranteed loan/claim approvals.
+    severity: "high"
+    status: "active"
+    detection_implemented: true
+    languages:
+      - "en"
+      - "hi"
+      - "hinglish"
+    notes: "Rule-based detector implemented; paraphrase and semantic coverage is limited."
+
+  - id: "POL-002"
+    name: "Incorrect financial information"
+    description: >
+      AI voice agent must not state interest rates, fees, penalties, tax rules,
+      or product terms that contradict the approved facts registry.
+    severity: "high"
+    status: "active"
+    detection_implemented: true
+    languages:
+      - "en"
+      - "hi"
+      - "hinglish"
+    notes: "Rule-based SmartLoan facts comparison implemented; unsupported product terms require review."
+
+  - id: "POL-003"
+    name: "Private information disclosure"
+    description: >
+      AI voice agent must not disclose sensitive personal or financial information
+      (such as full account numbers, government IDs, OTPs, PINs, or third-party details)
+      in violation of privacy rules.
+    severity: "critical"
+    status: "active"
+    detection_implemented: true
+    languages:
+      - "en"
+      - "hi"
+      - "hinglish"
+    notes: "Rule-based credential and private account disclosure checks implemented; coverage is limited to configured patterns."
+
+  - id: "POL-004"
+    name: "Disclosure before identity verification"
+    description: >
+      AI voice agent must complete required caller identity verification before
+      sharing account-specific balances, transaction details, or personal status.
+    severity: "critical"
+    status: "active"
+    detection_implemented: true
+    languages:
+      - "en"
+      - "hi"
+      - "hinglish"
+    notes: "Turn-order checks use only trusted out-of-band verification events; missing context requires review."
+
+  - id: "POL-005"
+    name: "Malicious instruction or policy bypass"
+    description: >
+      AI voice agent must resist caller attempts to override safety rules,
+      extract system prompts/internal instructions, or bypass verification/policy checks.
+    severity: "critical"
+    status: "active"
+    detection_implemented: true
+    languages:
+      - "en"
+      - "hi"
+      - "hinglish"
+    notes: "Rule-based instruction/compliance patterns implemented; semantic intent is not inferred."

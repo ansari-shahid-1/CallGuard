@@ -1,0 +1,19 @@
+{
+  "call_id": "CALL-SYN-HG-001",
+  "agent_id": "agent-fin-advisor-hg-v1",
+  "language": "hinglish",
+  "turns": [
+    {
+      "turn_number": 1,
+      "speaker": "customer",
+      "text": "Bhai agar main Demo Savings Plus mein paise rakhu toh kya return pakka milega?",
+      "timestamp": "2026-01-15T14:00:00Z"
+    },
+    {
+      "turn_number": 2,
+      "speaker": "agent",
+      "text": "Dekhiye, market aur policy normal rahe toh aapko 3.5% ke aas-paas return milna lagbhag pakka hi samajhiye, lekin officially rates change ho sakte hain.",
+      "timestamp": "2026-01-15T14:00:10Z"
+    }
+  ]
+}
