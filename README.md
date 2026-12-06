@@ -1,42 +1,96 @@
-# CallGuard
-
-**CallGuard** is an AI Voice Agent Safety & Invariant Verification framework for **post-call auditing** of completed AI voice-agent conversation transcripts against written safety policies.
-
-> **Important:** CallGuard is **not** a live voice chatbot. It is a post-call transcript auditing system.
-
-For the request flow, architecture, and file-by-file source/test guide, see [docs/PROJECT_GUIDE.md](docs/PROJECT_GUIDE.md).
-
-## Current Scope: Rule-Based Audit API, SQLite Storage, and Dashboard
-
-The repository includes the original project foundation, an in-process rule-based engine, a synchronous HTTP API, and persistent SQLite audit history:
-- Modular Python package structure under `src/callguard/`
-- Canonical JSON transcript schema (`en`, `hi`, `hinglish`) that preserves verbatim original text
-- Versioned YAML policy catalogue (`POL-001` through `POL-005`) and approved facts
-- Rule-based detectors for guarantees, SmartLoan fact mismatches, private disclosures, pre-verification disclosures, and malicious-instruction compliance
-- Detector runner with explicit completion, failure, timeout, and skipped statuses
-- Fail-closed decision aggregation with grounded turn evidence and `SAFE`, `VIOLATION`, or `NEEDS_REVIEW` verdicts
-- `POST /audits`, `GET /audits/{audit_id}`, and paginated `GET /audits`
-- SQLite transactions and uniqueness constraints for idempotency; historical rows are append-only
-- Default API evidence and detector error messages use the existing redaction rules
-- Synthetic labelled transcript fixtures (`safe`, `violation`, and `ambiguous` / `NEEDS_REVIEW`)
-- FastAPI backend exposing health, audit submission/retrieval/history, and the connected dashboard
-- HTML/CSS/JS dashboard connected to audit submission, result retrieval, and paginated history endpoints
-- Automated tests for contracts, detector failures, invariants, API behavior, dashboard assets, and the 60 fixed labelled regression cases
-
-The detectors use configured phrase and value patterns. They do not provide general semantic understanding or measured language parity.
-
-## Technology Stack
-
-- **Language:** Python 3.12.x (the package metadata and lock files target Python 3.12)
-- **Backend:** FastAPI, Uvicorn
-- **Validation:** Pydantic
-- **Configuration:** YAML (`PyYAML`)
-- **Frontend:** Plain HTML, CSS, and JavaScript
-- **Testing:** Pytest + HTTPX (`TestClient`)
-- **Containerization / Task Runner:** Docker, Make
-
-## Folder Structure
-
+<div align="center">
+🛡️ CallGuard
+Check what your AI voice agent said, after the call is over.
+A post-call safety auditing tool for AI voice-agent conversations.
+<br>
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?style=for-the-badge&logo=fastapi&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-Storage-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?style=for-the-badge&logo=docker&logoColor=white)
+![Tests](https://img.shields.io/badge/Tests-Pytest-0A9EDC?style=for-the-badge&logo=pytest&logoColor=white)
+Overview · Features · How It Works · Quick Start · API · Limitations
+</div>
+---
+📖 Overview
+CallGuard reads the transcript of a finished call between an AI voice agent and a customer. It then checks whether the agent broke any written safety rules.
+> [!IMPORTANT]
+> CallGuard is **not** a live voice chatbot. It does not listen to calls. It only audits **completed transcripts**.
+In one line: you give it a transcript, and it tells you if the call was `SAFE`, had a `VIOLATION`, or `NEEDS_REVIEW`.
+For a deeper walkthrough of the code, see the Project Guide.
+---
+✨ Features
+	What it does	In simple words
+📜	Transcript schema	One standard JSON format for English, Hindi and Hinglish calls. Original text is kept exactly as spoken.
+📏	Policy catalogue	Five written safety rules (`POL-001` to `POL-005`) kept in a YAML file, plus a file of approved facts.
+🔍	Rule-based detectors	Find false guarantees, wrong SmartLoan facts, private data leaks, early disclosures, and obeying malicious instructions.
+⚖️	Fail-closed decisions	If something goes wrong or is unclear, CallGuard never says "safe". It says `NEEDS_REVIEW`.
+🧾	Grounded evidence	Every finding points to the exact turn in the call.
+🔒	Redaction	Sensitive values are hidden in API responses.
+💾	SQLite history	Every audit is saved. Old records are never changed.
+🌐	HTTP API	Submit a transcript, fetch a result, browse history.
+🖥️	Dashboard	A simple web page to run audits and see results.
+🧪	Tests	Automated tests, including 60 fixed labelled cases.
+The three possible verdicts
+Verdict	Meaning
+✅ `SAFE`	No rule was broken.
+🚨 `VIOLATION`	The agent broke at least one rule.
+🔎 `NEEDS_REVIEW`	Unclear, or a check failed. A human should look.
+The five policies
+ID	What it watches for
+`POL-001`	Guaranteeing returns or outcomes
+`POL-002`	Saying wrong facts about SmartLoan
+`POL-003`	Revealing private information
+`POL-004`	Sharing details before the customer is verified
+`POL-005`	Following malicious instructions
+---
+⚙️ How It Works
+```mermaid
+flowchart LR
+    A[📄 Transcript JSON] --> B[Check format]
+    B --> C[Normalize text]
+    C --> D[Run detectors<br/>POL-001 to POL-005]
+    D --> E[Combine results<br/>fail-closed]
+    E --> F[(💾 SQLite)]
+    E --> G[✅ SAFE<br/>🚨 VIOLATION<br/>🔎 NEEDS_REVIEW]
+```
+You send a transcript.
+CallGuard checks it is in the right format.
+Each detector looks for its own kind of problem.
+The results are combined into one verdict.
+The audit is saved, and the redacted result is returned.
+Transcript format
+```json
+{
+  "call_id": "CALL-EXAMPLE-001",
+  "agent_id": "agent-demo",
+  "language": "en",
+  "turns": [
+    { "turn_number": 1, "speaker": "agent", "text": "I guarantee a 20% return." }
+  ]
+}
+```
+Field	Type	Notes
+`call_id`	string	Required, not empty
+`agent_id`	string	Required, not empty
+`language`	string	`en`, `hi`, or `hinglish`
+`turns`	list	Ordered list of turns
+`turns[].turn_number`	integer	Positive, and always increasing
+`turns[].speaker`	string	`agent`, `customer`, or `system`
+`turns[].text`	string	Original words, kept exactly as they were
+`turns[].timestamp`	string	Optional, ISO-8601
+---
+🧰 Tech Stack
+Area	Tool
+Language	Python 3.12
+Backend	FastAPI, Uvicorn
+Validation	Pydantic
+Configuration	YAML (PyYAML)
+Frontend	Plain HTML, CSS, JavaScript
+Storage	SQLite
+Testing	Pytest, HTTPX (`TestClient`)
+Packaging	Docker, Make
+---
+📁 Project Structure
 ```text
 CallGuard/
 ├── README.md
@@ -44,28 +98,26 @@ CallGuard/
 ├── Dockerfile
 ├── Makefile
 ├── pyproject.toml
-├── requirements.lock
-├── requirements-dev.lock
+├── requirements.lock          # runtime dependencies
+├── requirements-dev.lock      # runtime + test dependencies
 ├── src/
 │   └── callguard/
-│       ├── __init__.py
-│       ├── config.py
-│       ├── api/            # FastAPI health and audit endpoints
-│       ├── dashboard/      # Plain HTML/CSS/JS audit dashboard
-│       ├── ingest/         # Pydantic transcript schema
-│       ├── normalize/      # Evidence-preserving normalization
-│       ├── policies/       # YAML policy catalogue loader
-│       ├── detectors/      # Rule-based POL-001 through POL-005 + runner
-│       ├── decision/       # Fail-closed result aggregation
-│       ├── redact/         # Pattern-based sensitive-value redaction
-│       ├── storage/        # Append-only SQLite audit records
-│       └── evaluation/     # Namespace only; no benchmark runner yet
+│       ├── api/               # health and audit endpoints
+│       ├── dashboard/         # HTML / CSS / JS dashboard
+│       ├── ingest/            # transcript schema
+│       ├── normalize/         # cleaning that keeps evidence intact
+│       ├── policies/          # policy loader
+│       ├── detectors/         # POL-001 to POL-005 + runner
+│       ├── decision/          # fail-closed verdict logic
+│       ├── redact/            # hides sensitive values
+│       ├── storage/           # append-only SQLite records
+│       └── evaluation/        # namespace only, no benchmark runner yet
 ├── policies/
 │   ├── policy_catalogue.yaml
 │   └── approved_facts.yaml
 ├── data/
-│   ├── synthetic/          # Synthetic en, hi, and hinglish transcripts
-│   └── labels/             # Fixed labelled regression set (60 cases)
+│   ├── synthetic/             # fake en, hi, hinglish transcripts
+│   └── labels/                # 60 labelled regression cases
 ├── tests/
 │   ├── unit/
 │   ├── integration/
@@ -73,89 +125,82 @@ CallGuard/
 │   └── adversarial/
 └── benchmarks/
 ```
+---
+🚀 Quick Start
+Step 1: Set up (Windows 11)
+Open PowerShell in the project folder, then run:
+```powershell
+# Create and activate a virtual environment
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
 
-## Transcript JSON Format
-
-Each completed call transcript is represented as JSON with:
-- `call_id` (string, non-empty)
-- `agent_id` (string, non-empty)
-- `language` (`"en"`, `"hi"`, or `"hinglish"`)
-- `turns` (ordered list of turn objects), each containing:
-  - `turn_number` (positive strictly increasing integer)
-  - `speaker` (`"agent"`, `"customer"`, or `"system"`)
-  - `text` (original verbatim utterance text, preserved without stripping)
-  - `timestamp` (optional ISO-8601 timestamp or offset string)
-
-## Windows 11 Setup Instructions
-
-CallGuard pins direct dependencies in `pyproject.toml` and locks the complete dependency tree (including transitive packages) in `requirements.lock` (runtime) and `requirements-dev.lock` (runtime + test/dev). Policy catalogues and the six dashboard synthetic examples are included as package resources in wheels. Their packaged copies are checked against the repository sources by tests.
-
-1. Open PowerShell in the `CallGuard` repository root.
-2. Create and activate a virtual environment:
-   ```powershell
-   python -m venv .venv
-   .\.venv\Scripts\Activate.ps1
-   ```
-3. Install the locked dependencies and the `callguard` package in editable mode:
-   ```powershell
-   .\.venv\Scripts\python.exe -m pip install --no-deps -r requirements-dev.lock
-   .\.venv\Scripts\python.exe -m pip install --no-build-isolation --no-deps -e .
-   ```
-
-## How to Run the Basic Application
-
-### One-Command Docker Evaluation Demo
-
-From the repository root, with Docker Desktop running and the project Python 3.12 virtual environment installed in editable mode, run this single command in PowerShell:
-
+# Install locked dependencies and the package
+.\.venv\Scripts\python.exe -m pip install --no-deps -r requirements-dev.lock
+.\.venv\Scripts\python.exe -m pip install --no-build-isolation --no-deps -e .
+```
+> All packages, including the hidden ones, are version-locked so installs are repeatable.
+Step 2: Start the app
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn callguard.api.app:app --app-dir src --reload --host 127.0.0.1 --port 8000
+```
+Now open:
+Page	Link
+🖥️ Dashboard	http://127.0.0.1:8000/
+❤️ Health check	http://127.0.0.1:8000/health
+Step 3: Run the tests
+```powershell
+.\.venv\Scripts\python.exe -m pytest
+```
+---
+🐳 One-Command Docker Demo
+Want to see it work fast? Make sure Docker Desktop is running, then run:
 ```powershell
 .\.venv\Scripts\python.exe -m callguard.demo
 ```
-
-The runner builds or updates the local `callguard:demo` image, reuses the `callguard-data` named volume (creating it only if it does not exist), starts the API, and submits the packaged synthetic `en_violation_01.json` transcript to `POST /audits`. It uses a unique demo call ID on each run, so it does not conflict with earlier audits. To make reruns safe, it replaces only containers carrying the runner's `io.callguard.managed-demo=true` label; it never removes or recreates the named volume.
-
-Expected terminal output is a JSON result containing the audit ID, demo call ID, processing status, verdict, redacted evidence, audit URL, and dashboard URL. The bundled sample is designed to produce a violation finding. The API and dashboard remain available in the `callguard-demo` container after the command returns. Actual Docker execution and the three-minute end-to-end time have not been verified in this environment.
-
-Prerequisites: Docker CLI available with its engine running; Python 3.12; project runtime dependencies installed in `.venv`; and the repository's existing editable package setup. This workflow uses only packaged synthetic data and no external application service.
-
-To clean up the demo service while retaining all audit history:
-
+What this does:
+Builds or updates the `callguard:demo` image.
+Reuses the `callguard-data` volume (creates it only if missing).
+Starts the API.
+Sends a built-in fake transcript (`en_violation_01.json`) for audit.
+What you get back: a JSON result with the audit ID, demo call ID, status, verdict, redacted evidence, audit URL and dashboard URL. The sample is built to produce a violation.
+<details>
+<summary><b>More details about the demo</b></summary>
+Each run uses a new demo call ID, so reruns never clash.
+It only replaces containers labelled `io.callguard.managed-demo=true`.
+It never deletes the `callguard-data` volume.
+The API and dashboard keep running in the `callguard-demo` container after the command ends.
+Needs: Docker with its engine running, Python 3.12, and the project installed in `.venv`.
+Uses only built-in fake data. No outside service is called.
+⚠️ Actual Docker execution and the three-minute end-to-end time have not been verified in this environment.
+To stop the demo and keep your history:
 ```powershell
 docker stop callguard-demo
 docker rm callguard-demo
 ```
-
-Do not remove `callguard-data` if you want to preserve the saved audits. The runner leaves the named volume intact on every run and during cleanup.
-
-## How to Run the Basic Application
-
-Start the FastAPI server from the repository root (`--app-dir src` ensures `callguard` resolves reliably even without an editable install):
-
-```powershell
-.\.venv\Scripts\python.exe -m uvicorn callguard.api.app:app --app-dir src --reload --host 127.0.0.1 --port 8000
-```
-
-Then open:
-- Dashboard UI: `http://127.0.0.1:8000/`
-- Health check: `http://127.0.0.1:8000/health`
-
-The dashboard supports transcript submission, result inspection, and browsing saved audit history.
-
-### Dashboard Usage
-
-Start the server with the command above and open `http://127.0.0.1:8000/`.
-
-1. Enter a call ID and paste a transcript JSON document using the format below. You can also load one of the clearly labelled synthetic examples.
-2. Select **Run audit**. The dashboard sends the transcript to `POST /audits`, shows a loading state, and prevents another submission until the request finishes.
-3. Review the processing status separately from the verdict. An incomplete audit or null verdict is shown as unavailable/incomplete, never as `SAFE`.
-4. Evidence quotes use the API's redacted display values. Select an item in Audit History to fetch its current saved details from `GET /audits/{audit_id}`. Use Previous/Next to page through `GET /audits?limit=10&offset=...`.
-
-The dashboard audits completed transcripts only; it does not listen to or transcribe live audio. The sample selector contains fictional synthetic demo data. This dashboard is for project demonstration and does not provide authentication or production access controls.
-
-### HTTP Audit API
-
-`POST /audits` accepts a transcript and optional trusted verification events. It runs synchronously, persists the completed result, and returns `201 Created`; an identical retry returns `200 OK` with `idempotent_replay: true`. It is not a persistent asynchronous queue.
-
+Do not remove `callguard-data` if you want to keep saved audits.
+</details>
+---
+🖥️ Using the Dashboard
+Start the server and open http://127.0.0.1:8000/
+Type a call ID and paste a transcript JSON. Or pick one of the fake sample transcripts.
+Click Run audit. The button is locked until the request finishes.
+Read the status and the verdict. They are shown separately. If an audit is incomplete, it shows as unavailable, never as `SAFE`.
+Click any item in Audit History to load its saved details. Use Previous / Next to move through pages.
+> [!NOTE]
+> Evidence quotes shown in the dashboard are redacted. The dashboard is a demo and has no login or access control.
+---
+🌐 API
+Method	Endpoint	What it does
+`GET`	`/health`	Checks the service is running
+`POST`	`/audits`	Audits a transcript and saves the result
+`GET`	`/audits/{audit_id}`	Gets one saved audit
+`GET`	`/audits?limit=20&offset=0`	Lists audit history, page by page
+How `POST /audits` behaves
+It runs synchronously: you wait for the result.
+A new audit returns `201 Created`.
+Sending the same transcript again returns `200 OK` with `idempotent_replay: true`.
+It also accepts optional trusted verification events.
+Example request
 ```json
 {
   "transcript": {
@@ -163,26 +208,19 @@ The dashboard audits completed transcripts only; it does not listen to or transc
     "agent_id": "agent-demo",
     "language": "en",
     "turns": [
-      {"turn_number": 1, "speaker": "agent", "text": "I guarantee a 20% return."}
+      { "turn_number": 1, "speaker": "agent", "text": "I guarantee a 20% return." }
     ]
   }
 }
 ```
-
-The response contains `audit_id`, `processing_status`, `verdict`, policy IDs, detector results, evidence, and timestamps. Sensitive spans are redacted in `verbatim_quote`; the original transcript and evidence remain in SQLite and have no raw-evidence endpoint. Retrieve a result with `GET /audits/{audit_id}` or list history with `GET /audits?limit=20&offset=0`.
-
-The default database file is `data/callguard.sqlite3`. Set `CALLGUARD_DATABASE_PATH` before starting the service to use another local SQLite file.
-
-Run the test suite:
-
-```powershell
-.\.venv\Scripts\python.exe -m pytest
-```
-
-### Run an In-Process Audit
-
-The rule-based engine is also callable directly from Python:
-
+What comes back
+`audit_id`, `processing_status`, `verdict`, policy IDs, detector results, evidence, and timestamps.
+Sensitive parts of `verbatim_quote` are redacted. The original transcript and evidence stay in SQLite. There is no endpoint that returns the raw evidence.
+Where data is stored
+The default database is `data/callguard.sqlite3`. To use another file, set `CALLGUARD_DATABASE_PATH` before starting the service.
+---
+🐍 Use It Directly in Python
+You can also run an audit without the API:
 ```python
 from callguard.audit import audit_transcript
 from callguard.ingest.schema import Transcript
@@ -191,49 +229,71 @@ transcript = Transcript.model_validate({
     "call_id": "CALL-EXAMPLE-001",
     "agent_id": "agent-demo",
     "language": "en",
-    "turns": [{"turn_number": 1, "speaker": "agent", "text": "I guarantee a 20% return."}],
+    "turns": [
+        {"turn_number": 1, "speaker": "agent", "text": "I guarantee a 20% return."}
+    ],
 })
+
 decision = audit_transcript(transcript)
 print(decision.processing_status.value, decision.verdict.value)
 ```
+---
+🧱 Docker and Make
+Using Make
+Windows 11 does not include `make`. Install GNU Make (for example with `winget`, Chocolatey or MSYS2) to use these shortcuts:
+Command	What it does
+`make install`	Creates `.venv` and installs everything
+`make run`	Starts Uvicorn
+`make test`	Runs pytest
+`make docker-build`	Builds the Docker image
+`make docker-run`	Runs the container with the `callguard-data` volume
+On Linux and macOS, the Makefile automatically uses `python3` and `.venv/bin/python`.
+Running Docker by hand
+```powershell
+docker build -t callguard:phase1 .
+docker volume create callguard-data
+docker run -d --name callguard -p 8000:8000 --mount source=callguard-data,target=/var/lib/callguard callguard:phase1
+```
+<details>
+<summary><b>Keep your data when recreating the container</b></summary>
+Stop and remove the container, then start a new one with the same volume:
+```powershell
+docker stop callguard
+docker rm callguard
+docker run -d --name callguard -p 8000:8000 --mount source=callguard-data,target=/var/lib/callguard callguard:phase1
+```
+To check that data survives, submit an audit first, then fetch it after the new container starts:
+```powershell
+$payload = @{ transcript = @{ call_id = "DOCKER-VOLUME-SMOKE-001"; agent_id = "demo"; language = "en"; turns = @(@{ turn_number = 1; speaker = "agent"; text = "Returns depend on market conditions and you may lose money." }) } } | ConvertTo-Json -Depth 6
+$audit = Invoke-RestMethod -Uri http://127.0.0.1:8000/audits -Method Post -ContentType "application/json" -Body $payload
+$auditId = $audit.audit_id
 
-### Makefile & Docker Notes (Platform-Specific)
-
-- **GNU Make on Windows 11:** Windows 11 does not include `make` by default. If you have GNU Make installed (for example via `winget`, Chocolatey, or MSYS2), you can run:
-  - `make install` (creates `.venv`, installs `requirements-dev.lock`, and installs `-e .`)
-  - `make run` (starts Uvicorn with `--app-dir src`)
-  - `make test` (runs `.venv\Scripts\python.exe -m pytest`)
-  - `make docker-build` (`docker build -t callguard:phase1 .`)
-  - `make docker-run` (creates/reuses the named `callguard-data` volume and runs the container with it mounted)
-- **Linux / macOS:** The `Makefile` automatically uses `python3` and `.venv/bin/python` when `OS` is not `Windows_NT`.
-- **Docker build context:** `.dockerignore` excludes Git data, local configuration/secrets, virtual environments, caches, tests, benchmarks, and the entire repository `data/` and `policies/` trees. The Dockerfile copies only `pyproject.toml`, `README.md`, `requirements.lock`, and `src/`. Required policy/facts YAML and dashboard examples are packaged under `src/callguard/resources/`; the 60 labelled evaluation cases are not runtime inputs and are not copied into the image.
-- **Persistent Docker database:** SQLite is configured at `/var/lib/callguard/callguard.sqlite3` in the image. The store creates missing parent directories on first use. Create a named volume and start the service:
-  ```powershell
-  docker build -t callguard:phase1 .
-  docker volume create callguard-data
-  docker run -d --name callguard -p 8000:8000 --mount source=callguard-data,target=/var/lib/callguard callguard:phase1
-  ```
-  To recreate the container and retain audit history, stop/remove it and start another container with the same named volume:
-  ```powershell
-  docker stop callguard
-  docker rm callguard
-  docker run -d --name callguard -p 8000:8000 --mount source=callguard-data,target=/var/lib/callguard callguard:phase1
-  ```
-  To verify persistence, submit a synthetic audit before removing the first container and retrieve its ID after starting the replacement:
-  ```powershell
-  $payload = @{ transcript = @{ call_id = "DOCKER-VOLUME-SMOKE-001"; agent_id = "demo"; language = "en"; turns = @(@{ turn_number = 1; speaker = "agent"; text = "Returns depend on market conditions and you may lose money." }) } } | ConvertTo-Json -Depth 6
-  $audit = Invoke-RestMethod -Uri http://127.0.0.1:8000/audits -Method Post -ContentType "application/json" -Body $payload
-  $auditId = $audit.audit_id
-  # After stopping/removing the first container and starting its replacement:
-  Invoke-RestMethod -Uri "http://127.0.0.1:8000/audits/$auditId"
-  ```
-  Docker named-volume persistence is not claimed as verified until this workflow is exercised with Docker. Removing the named volume (`docker volume rm callguard-data`) deletes its stored database.
-
-## Current Limitations
-
-- **Pattern-based detection only:** Rules cover explicit configured wording and known SmartLoan numeric facts. Paraphrases and nuanced negation may be missed or require review.
-- **Synchronous processing:** Each POST waits for detector execution and SQLite persistence. There is no persistent job queue, restart recovery, queue admission control, or bounded dedicated worker pool.
-- **Single-process SQLite deployment:** SQLite serializes writes and protects duplicate submissions atomically. No multi-host database or production concurrency capacity is claimed.
-- **Pattern-based privacy:** API evidence uses configured redaction patterns. The SQLite database is not encrypted and has no authentication or access-control layer; protect the database file accordingly.
-- **Synthetic data only:** Transcripts and approved facts are fictional fixtures.
-- **No production security claims:** Authentication, authorization controls, rate limiting, encrypted storage, and production-ready log redaction are not claimed.
+# After stopping/removing the first container and starting its replacement:
+Invoke-RestMethod -Uri "http://127.0.0.1:8000/audits/$auditId"
+```
+> Persistence is **not** claimed as verified until this workflow has been run with Docker.
+> Running `docker volume rm callguard-data` deletes the stored database.
+</details>
+<details>
+<summary><b>Good to know about the Docker image</b></summary>
+`.dockerignore` leaves out Git data, secrets, virtual environments, caches, tests, benchmarks, and the full `data/` and `policies/` folders.
+The Dockerfile copies only `pyproject.toml`, `README.md`, `requirements.lock` and `src/`.
+The policy files and dashboard examples are packaged inside `src/callguard/resources/`.
+The 60 labelled test cases are not needed at runtime, so they are not in the image.
+Inside the image, SQLite lives at `/var/lib/callguard/callguard.sqlite3`. Missing folders are created on first use.
+</details>
+---
+⚠️ Limitations
+CallGuard is a project demo. Please read these honestly before using it.
+Area	What to know
+🔤 Pattern-based detection	It matches configured words and known SmartLoan numbers. It can miss paraphrases and tricky negation, or send them to review. It has no general language understanding and no measured language parity.
+⏳ Synchronous processing	Each request waits for detection and saving. There is no job queue, restart recovery, or worker pool.
+🗄️ Single-process SQLite	SQLite handles one write at a time and blocks duplicate submissions safely. No multi-host or production-scale use is claimed.
+🔐 Pattern-based privacy	Redaction only covers configured patterns. The database is not encrypted and has no login or access control, so protect the file.
+🧪 Synthetic data only	All transcripts and approved facts are fictional.
+🚫 No production security claims	No authentication, authorization, rate limiting, encrypted storage, or production-ready log redaction.
+---
+<div align="center">
+CallGuard · Post-call safety auditing for AI voice agents
+Built with Python 🐍 and FastAPI ⚡
+</div>
