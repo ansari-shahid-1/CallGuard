@@ -799,20 +799,21 @@ manual per-policy checks or screenshots.
   not verified.
 - `SUBMISSION.md` measured at 605 whitespace-delimited words at the time
   of this update; re-count after final metadata edits.
-- The source checkout has no `.git` directory. A read-only `git
-  ls-remote` against the owner-supplied URL returned no refs. No commit
-  or push has yet been made. The owner explicitly requested submitting
-  the repository in the current task; only tracked source/docs should be
-  published. `.gitignore` excludes the local SQLite database and
-  virtual environment. Verify the remote state again immediately before
-  the initial push.
+- The source checkout initially had no `.git` directory. A read-only
+  `git ls-remote --heads` against the owner-supplied URL returned no refs
+  before publication. The owner explicitly requested submitting the
+  repository; Git was initialized on `main`, and the initial full-project
+  commit `a6ff366bf2c019153d68aa852232864f316146cb` was pushed to
+  `origin/main`. The tracked file list was checked: local SQLite,
+  `.venv`, caches, and secret-pattern files were not staged. `.gitignore`
+  excludes the local database and virtual environment.
 
 ### Remaining
 
-1. Publish the reviewed files to the owner-supplied repository, then
-   provide the resulting SHA externally. A commit cannot contain its own
-   commit hash; the `SUBMISSION.md` target hash field remains TBD pending
-   the final freeze/submission process.
+1. After any final owner metadata edits, rerun tests and publish a frozen
+   revision. Provide its exact SHA to the coordinator externally. A
+   commit cannot contain its own commit hash; the `SUBMISSION.md` target
+   hash field remains TBD until the final freeze/submission process.
 2. Candidate/institution/roll/date details remain owner-supplied.
 3. Run the one-command Docker demo on a host with Docker and time the
    entire workflow. Do not claim the three-minute mandate until that
